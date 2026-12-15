@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №3 — DOM & BOM</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Лабораторна робота №3</h1>
+    <p>DOM Node Tree, Event Architecture &amp; BOM Objects</p>
+  </header>
+
+  <main>
+    <section id="task1" class="task-section">
+      <h2>Завдання 1. Динамічний інтерактивний список задач</h2>
+
+      <form id="task-form">
+        <input type="text" id="task-input" placeholder="Введіть назву задачі..." maxlength="200" required>
+        <button type="submit">Додати</button>
+      </form>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Усі</button>
+        <button class="filter-btn" data-filter="active">Активні</button>
+        <button class="filter-btn" data-filter="done">Виконані</button>
+      </div>
+
+      <ul id="task-list"></ul>
+      <p id="task-stats"></p>
+    </section>
+
+    <section id="task2" class="task-section">
+      <h2>Завдання 2. Оптимізація продуктивності рендерингу (DocumentFragment)</h2>
+
+      <p>Порівняння генерації та вставки 2000 записів у таблицю:</p>
+
+      <div class="benchmark-controls">
+        <button id="run-direct">Варіант А: Пряма вставка (2000 Reflow)</button>
+        <button id="run-fragment">Варіант Б: DocumentFragment (1 Reflow)</button>
+        <button id="clear-table">Очистити таблицю</button>
+      </div>
+
+      <div id="benchmark-results">
+        <p>Результати: <span id="result-direct">—</span> | <span id="result-fragment">—</span></p>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="benchmark-table">
+          <thead>
+            <tr><th>#</th><th>Назва</th><th>Значення</th></tr>
+          </thead>
+          <tbody id="benchmark-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="task3" class="task-section">
+      <h2>Завдання 3. Клієнтська навігація через BOM History API (SPA Router)</h2>
+
+      <nav id="spa-nav">
+        <a href="/" data-route="/">Головна</a>
+        <a href="/profile" data-route="/profile">Профіль</a>
+        <a href="/settings" data-route="/settings">Налаштування</a>
+      </nav>
+
+      <div id="spa-content">
+      </div>
+    </section>
+
+    <section id="task4" class="task-section">
+      <h2>Завдання 4. Делегування подій (Event Delegation)</h2>
+
+      <p>Клікніть на будь-яку картку. Обробник — один на контейнері.</p>
+
+      <div id="container">
+
+      </div>
+
+      <p id="delegation-log">Останній клік: —</p>
+    </section>
+  </main>
+
+  <script src="js/task1.js"></script>
+  <script src="js/task2.js"></script>
+  <script src="js/task3.js"></script>
+  <script src="js/task4.js"></script>
+</body>
+</html>
