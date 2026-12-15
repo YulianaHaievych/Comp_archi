@@ -1,5 +1,3 @@
-
-
 (function () {
   'use strict';
 
@@ -27,7 +25,17 @@
       div.className = 'item';
       div.dataset.index = i;
       div.dataset.title = fact;
-      div.textContent = fact;
+
+      const badge = document.createElement('span');
+      badge.className = 'item-badge';
+      badge.textContent = `#${i + 1}`;
+
+      const text = document.createElement('span');
+      text.className = 'item-text';
+      text.textContent = fact;
+
+      div.appendChild(badge);
+      div.appendChild(text);
       fragment.appendChild(div);
     });
     container.appendChild(fragment);
@@ -35,13 +43,11 @@
 
   container.addEventListener('click', (event) => {
     const item = event.target.closest('.item');
-    if (!item) return; // клік поза карткою
+    if (!item || !container.contains(item)) return;
 
-    // Візуальна реакція
     container.querySelectorAll('.item.selected').forEach((el) => el.classList.remove('selected'));
     item.classList.add('selected');
 
-    // Логування
     const title = item.dataset.title;
     log.textContent = `Останній клік: «${title}» (індекс ${item.dataset.index})`;
     console.log('Клік по картці:', title, 'target:', event.target);

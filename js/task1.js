@@ -3,7 +3,6 @@
 (function () {
   'use strict';
 
--
   let tasks = [];          
   let currentFilter = 'all';
   let nextId = 1;
